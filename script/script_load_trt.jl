@@ -59,7 +59,7 @@ display(fig1)
 
 # 2. Non-uniform time steps: a Comsol numerical export
 
-file_num = joinpath(@__DIR__, "..", "data", "Data_CL_Num.csv")
+file_num = joinpath(@__DIR__, "..", "data", "TRT_CL_Num.csv")
 
 trt_num_raw = CSV.read(file_num, DataFrame; delim=',', header=1)
 rename!(trt_num_raw, [1 => :t, 2 => :power, 3 => :T_in, 4 => :T_out])

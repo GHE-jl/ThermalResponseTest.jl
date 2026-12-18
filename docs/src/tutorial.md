@@ -6,7 +6,7 @@ function used here is documented in the [API reference](@ref).
 
 ## 1. Loading and decomposing a TRT
 
-A TRT log is a CSV with four columns: time (in seconds or as a DateTime format), heating power (in watts), inlet and outlet fluid temperature (in degree Celcius).
+A TRT log is a CSV with four columns: time (in seconds or as a DateTime format), heating power (in watts), inlet and outlet fluid temperature (in degrees Celsius).
 [`load_trt_data`](@ref) reads it, computes the mean fluid temperature, and (by default)
 interpolates non-uniform time steps and trims any recirculation phase logged before heating:
 

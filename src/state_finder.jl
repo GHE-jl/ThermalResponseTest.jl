@@ -4,7 +4,7 @@ using Clustering
     step_signal(x, steps)
 
 Function that separated a vector signal "x" in n number of constant steps. This applies mainly
-to help interprete noisy signal into constant values based on average abrupt changes.
+to help interpret noisy signal into constant values based on average abrupt changes.
 Note: The k-means algorithm used to idenfity the changes can be unstable when too few steps are
 used.
 # Arguments

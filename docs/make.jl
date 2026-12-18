@@ -39,4 +39,5 @@ makedocs(;
 deploydocs(;
     repo = "github.com/GHE-jl/ThermalResponseTest.jl",
     devbranch = "main",
+    versions = nothing,
 )

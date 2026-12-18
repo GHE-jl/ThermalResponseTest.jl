@@ -1,8 +1,10 @@
 # ThermalResponseTest.jl
 
+These docs follow the latest release on main.
+
 *Interpretation of thermal response tests, in Julia.*
 
-`ThermalResponseTest.jl` interpretes a measured **thermal response test (TRT)** (power, inlet and
+`ThermalResponseTest.jl` interprets a measured **thermal response test (TRT)** (power, inlet and
 outlet fluid temperature logged over time on a ground heat exchanger) to provide the ground and
 borehole properties that govern its long-term thermal performance:
 

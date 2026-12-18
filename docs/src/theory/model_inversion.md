@@ -39,10 +39,10 @@ enough to absorb Julia's JIT compilation of the optimizer/AD/g-function call gra
 of a session. `abstol`/`reltol` (default `nothing`, the optimizer's own default) are the actual
 tolerances to tune if a fit needs to trade accuracy for speed.
 
->**Note** A `maxtime`-triggered `Failure` is expected, not a bad sign"
+>**Note** A `maxtime`-triggered `Failure` is expected, not a bad sign.
 >`Fminbox`'s outer barrier-method loop essentially never reports `Success` for this problem once
 >the finite-difference gradient becomes noise-dominated near the optimum (even though the
->estimate itself has already stabilized, typically in well under a second. `sol.retcode ==
+>estimate itself has already stabilized, typically in well under a second). `sol.retcode ==
 >Failure` from hitting `maxtime` does not by itself indicate the fit is wrong. Check the fitted
 >curve against the data instead. Raise `maxtime` only for a harder problem (e.g. a multi-borehole
 >field) where the estimate genuinely hasn't stabilized yet.
@@ -60,7 +60,8 @@ right `AbstractGroundModel` from `p` and supplies that model's own required geom
 | [`fit_mils`](@ref) | Moving infinite line source | `k`, `Rbₑ`, `vD` | `Cf` (groundwater heat capacity) |
 | [`fit_mfls`](@ref) | Moving finite line source | `k`, `Rbₑ`, `vD` | `H`, `D`, `Cf` |
 
-The moving variants add the groundwater Darcy velocity `vD` as a second unknown. Since the search
+The moving variants add the groundwater Darcy velocity `vD` as a second unknown, which must be
+strictly positive (`vD > 0`). Since the search
 space grows and the two-parameter interaction is less well-conditioned, expect these fits to need
 more of the `maxtime` budget than the single-unknown models.
 
